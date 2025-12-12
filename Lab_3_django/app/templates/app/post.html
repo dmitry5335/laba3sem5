@@ -1,0 +1,21 @@
+<h1>должности</h1>
+
+{% if posts %}
+<table>
+    <tr>
+        <th>Название должности</th>
+        <th>Описание</th>
+        <th>Зарплата</th>
+    </tr>
+
+    {% for p in posts %}
+    <tr>
+        <td>{{ p.post_title }}</td>
+        <td>{{ p.post_description }}</td>
+        <td>{{ p.wage }} ₽</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Данные отсутствуют</p>
+{% endif %}

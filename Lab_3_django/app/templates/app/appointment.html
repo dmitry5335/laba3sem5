@@ -1,0 +1,30 @@
+<h1>Список приёмов</h1>
+
+{% if appointments %}
+<table>
+    <tr>
+        <th>Клиент</th>
+        <th>Сотрудник</th>
+        <th>Диагноз</th>
+        <th>План лечения</th>
+        <th>Дата визита</th>
+        <th>Время визита</th>
+        <th>Стоимость</th>
+    </tr>
+
+    {% for a in appointments %}
+    <tr>
+        <td>{{ a.client.last_name }} {{ a.client.first_name }}</td>
+        <td>{{ a.staff.last_name }} {{ a.staff.first_name }}</td>
+        <td>{{ a.diagnosis }}</td>
+        <td>{{ a.plan_treatment }}</td>
+        <td>{{ a.date_visit }}</td>
+        <td>{{ a.time_visit }}</td>
+        <td>{{ a.total_cost }} ₽</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+<p>Данные отсутствуют</p>
+{% endif %}

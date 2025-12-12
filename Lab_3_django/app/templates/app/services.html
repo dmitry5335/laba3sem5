@@ -1,0 +1,22 @@
+<h1>Услуги</h1>
+
+{% if services %}
+<table>
+    <tr>
+        <th>Название услуги</th>
+        <th>Описание</th>
+        <th>Цена</th>
+    </tr>
+
+    {% for service in services %}
+    <tr>
+        <td>{{ service.service_name }}</td>
+        <td>{{ service.service_description }}</td>
+        <td>{{ service.price }} ₽</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+<p>Данные отсутствуют</p>
+{% endif %}

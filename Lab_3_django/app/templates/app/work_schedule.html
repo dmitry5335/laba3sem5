@@ -1,0 +1,21 @@
+<h1>Графики работы</h1>
+
+{% if schedules %}
+<table>
+    <tr>
+        <th>Тип графика</th>
+        <th>Время начала</th>
+        <th>Время окончания</th>
+    </tr>
+
+    {% for w in schedules %}
+    <tr>
+        <td>{{ w.work_schedule_type }}</td>
+        <td>{{ w.work_start_time }}</td>
+        <td>{{ w.work_finish_time }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Данные отсутствуют</p>
+{% endif %}

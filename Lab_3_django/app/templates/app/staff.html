@@ -1,0 +1,30 @@
+<h1>Сотрудники</h1>
+
+{% if staff %}
+<table>
+    <tr>
+        <th>Фамилия</th>
+        <th>Имя</th>
+        <th>Отчество</th>
+        <th>Должность</th>
+        <th>Паспорт</th>
+        <th>Телефон</th>
+        <th>График работы</th>
+    </tr>
+
+    {% for s in staff %}
+    <tr>
+        <td>{{ s.last_name }}</td>
+        <td>{{ s.first_name }}</td>
+        <td>{{ s.patronymic }}</td>
+        <td>{{ s.position.post_title }}</td>
+        <td>{{ s.passport_data }}</td>
+        <td>{{ s.phone }}</td>
+        <td>{{ s.work_time.work_schedule_type }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+<p>Данные отсутствуют</p>
+{% endif %}

@@ -1,0 +1,28 @@
+<h1>Приобретаемые услуги</h1>
+
+{% if purchased %}
+<table>
+    <tr>
+        <th>Услуга</th>
+        <th>Количество</th>
+        <th>Клиент</th>
+        <th>Дата визита</th>
+        <th>Стоимость услуги</th>
+    </tr>
+
+    {% for item in purchased %}
+    <tr>
+        <td>{{ item.service.service_name }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>
+            {{ item.appointment.client.last_name }}
+            {{ item.appointment.client.first_name }}
+        </td>
+        <td>{{ item.appointment.date_visit }}</td>
+        <td>{{ item.service.price }} ₽</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Данные отсутствуют</p>
+{% endif %}
